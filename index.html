@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discord Music Bot - Giới thiệu, Điều khoản & Chính sách</title>
+  <style>
+    :root {
+      --bg-main: #0f1117;
+      --bg-card: #1a1d27;
+      --bg-nav: #141720;
+      --text-main: #f1f3f5;
+      --text-muted: #9aa0b2;
+      --accent: #5865f2;
+      --accent-hover: #4752c4;
+      --border: #2a2e3d;
+      --code-bg: #232736;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--bg-nav);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #3ba55c;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-main);
+      background-color: var(--bg-card);
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+      background-color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .feature-box {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .feature-box h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .feature-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    h3.section-title {
+      font-size: 1.1rem;
+      margin: 20px 0 8px;
+      color: #c9d1ff;
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-style: italic;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      margin-bottom: 14px;
+      color: #dce0e8;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      background-color: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.9em;
+      color: #8be9fd;
+    }
+
+    .cmd-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    .cmd-table th, .cmd-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .cmd-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-nav);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand" onclick="showPage('home', event)">
+        <span></span> Discord Music Bot
+      </a>
+      <nav>
+        <button class="nav-btn active" data-page="home" onclick="showPage('home')">Giới thiệu</button>
+        <button class="nav-btn" data-page="tos" onclick="showPage('tos')">Điều khoản (ToS)</button>
+        <button class="nav-btn" data-page="privacy" onclick="showPage('privacy')">Chính sách (Privacy)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="card hero">
+        <h1>Bot Nhạc Discord Cá Nhân</h1>
+        <p>Phát nhạc mượt mà trong kênh thoại, hỗ trợ quản lý danh sách phát (playlist) và tự động dọn dẹp tệp âm thanh tạm thời để tiết kiệm dung lượng.</p>
+        <a href="#tos" class="btn-primary" onclick="showPage('tos', event)">Xem Điều khoản & Chính sách</a>
+      </div>
+
+      <div class="card">
+        <h2>Tính năng nổi bật</h2>
+        <div class="grid">
+          <div class="feature-box">
+            <h3>Phát nhạc linh hoạt</h3>
+            <p>Hỗ trợ tìm kiếm, phát nhạc trực tiếp, tạm dừng, tiếp tục, bỏ qua bài và xáo trộn hàng đợi.</p>
+          </div>
+          <div class="feature-box">
+            <h3>Quản lý Playlist</h3>
+            <p>Tạo, lưu trữ và phát lại các danh sách phát cá nhân một cách nhanh chóng qua lệnh.</p>
+          </div>
+          <div class="feature-box">
+            <h3>Tối ưu tài nguyên</h3>
+            <p>Tải âm thanh theo nhu cầu (on-demand) và tự động xóa tệp tạm ngay sau khi phát xong hoặc bỏ qua.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Danh sách lệnh cơ bản</h2>
+        <table class="cmd-table">
+          <thead>
+            <tr>
+              <th>Lệnh</th>
+              <th>Chức năng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>!join</code></td><td>Mời bot vào kênh thoại hiện tại của bạn.</td></tr>
+            <tr><td><code>!play &lt;tên/link&gt;</code></td><td>Phát bài hát hoặc thêm vào hàng đợi.</td></tr>
+            <tr><td><code>!pause</code> / <code>!resume</code></td><td>Tạm dừng hoặc tiếp tục phát nhạc.</td></tr>
+            <tr><td><code>!skip</code></td><td>Bỏ qua bài hiện tại.</td></tr>
+            <tr><td><code>!stop</code></td><td>Dừng phát nhạc và xóa hàng đợi.</td></tr>
+            <tr><td><code>!queue</code> / <code>!q</code></td><td>Xem danh sách các bài hát đang chờ.</td></tr>
+            <tr><td><code>!shuffle</code></td><td>Xáo trộn thứ tự bài hát trong hàng đợi.</td></tr>
+            <tr><td><code>!createpl</code></td><td>Tạo danh sách phát mới.</td></tr>
+            <tr><td><code>!addpl</code></td><td>Thêm bài hát vào danh sách phát đã lưu.</td></tr>
+            <tr><td><code>!listpl</code></td><td>Xem các playlist đã lưu.</td></tr>
+            <tr><td><code>!playpl</code></td><td>Phát toàn bộ playlist.</td></tr>
+            <tr><td><code>!removepl</code></td><td>Xóa playlist đã lưu.</td></tr>
+            <tr><td><code>!huongdan</code></td><td>Hiển thị hướng dẫn sử dụng chi tiết ngay trên Discord.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tos" class="page">
+      <div class="card">
+        <h2>Điều khoản Dịch vụ / Terms of Service</h2>
+        <p class="meta">Cập nhật lần cuối: 27/12/2026</p>
+
+        <h3 class="section-title">Tiếng Việt</h3>
+        <ol>
+          <li><strong>Chấp nhận điều khoản:</strong> Bằng cách mời hoặc sử dụng bot nhạc này ("Bot") trên máy chủ Discord của bạn, bạn đồng ý tuân thủ các điều khoản dưới đây và Điều khoản dịch vụ của Discord.</li>
+          <li><strong>Mục đích sử dụng:</strong> Bot được phát triển cho mục đích cá nhân và phi thương mại, phục vụ việc phát âm thanh/nhạc trong kênh thoại từ các nguồn được hỗ trợ.</li>
+          <li><strong>Hành vi bị cấm:</strong> Người dùng không được lợi dụng Bot để spam lệnh, cố tình gây quá tải hệ thống, phát nội dung vi phạm pháp luật hoặc vi phạm Nguyên tắc cộng đồng của Discord.</li>
+          <li><strong>Tính sẵn sàng &amp; Giới hạn trách nhiệm:</strong> Bot được cung cấp theo nguyên trạng ("as is"). Người phát triển có quyền tạm ngừng, cập nhật hoặc chấm dứt hoạt động của Bot bất kỳ lúc nào mà không cần báo trước, và không chịu trách nhiệm đối với các gián đoạn phát nhạc từ bên thứ ba.</li>
+          <li><strong>Liên hệ:</strong> Nếu có thắc mắc hoặc cần hỗ trợ, vui lòng liên hệ trực tiếp với chủ sở hữu Bot qua Discord.</li>
+        </ol>
+
+        <hr />
+
+        <h3 class="section-title">English</h3>
+        <ol>
+          <li><strong>Acceptance of Terms:</strong> By inviting or using this music bot ("Bot") in your Discord server, you agree to be bound by these terms and Discord's Terms of Service.</li>
+          <li><strong>Intended Use:</strong> The Bot is developed for personal, non-commercial use to stream audio/music in voice channels from supported sources.</li>
+          <li><strong>Prohibited Conduct:</strong> Users must not abuse the Bot by spamming commands, attempting to overload the system, or playing content that violates the law or Discord's Community Guidelines.</li>
+          <li><strong>Availability &amp; Liability:</strong> The Bot is provided "as is." The developer reserves the right to modify, suspend, or discontinue the Bot at any time without prior notice and is not liable for interruptions caused by third-party platforms.</li>
+          <li><strong>Contact:</strong> If you have any questions or issues, please contact the Bot owner directly on Discord.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="privacy" class="page">
+      <div class="card">
+        <h2>Chính sách Bảo mật / Privacy Policy</h2>
+        <p class="meta">Cập nhật lần cuối: 27/12/2026</p>
+
+        <h3 class="section-title">Tiếng Việt</h3>
+        <ol>
+          <li><strong>Dữ liệu chúng tôi lưu trữ:</strong> Bot chỉ lưu trữ dữ liệu tối thiểu cần thiết để hoạt động, bao gồm danh sách phát (playlist) gồm tên và đường dẫn bài hát do người dùng chủ động tạo thông qua các lệnh như <code>!createpl</code> và <code>!addpl</code> (lưu cục bộ dưới dạng tệp cấu hình).</li>
+          <li><strong>Tệp âm thanh tạm thời:</strong> Khi phát nhạc, âm thanh có thể được tải tạm thời về máy chủ lưu trữ của Bot để đảm bảo chất lượng phát và sẽ <strong>tự động bị xóa</strong> sau khi phát xong hoặc khi bị bỏ qua.</li>
+          <li><strong>Dữ liệu KHÔNG thu thập:</strong> Bot không thu thập, không ghi âm giọng nói trong kênh thoại, không lưu nội dung tin nhắn trò chuyện riêng tư và không thu thập thông tin cá nhân nhạy cảm.</li>
+          <li><strong>Chia sẻ dữ liệu:</strong> Dữ liệu danh sách phát không bao giờ được bán, chia sẻ hoặc cung cấp cho bất kỳ bên thứ ba nào.</li>
+          <li><strong>Yêu cầu xóa dữ liệu:</strong> Nếu bạn muốn xóa danh sách phát hoặc dữ liệu liên quan đến máy chủ của mình, vui lòng liên hệ trực tiếp với chủ sở hữu Bot.</li>
+        </ol>
+
+        <hr />
+
+        <h3 class="section-title">English</h3>
+        <ol>
+          <li><strong>Data We Store:</strong> The Bot only stores the minimal data required to function, specifically user-created playlists (playlist names and track titles/URLs created via commands such as <code>!createpl</code> and <code>!addpl</code>), which are saved locally.</li>
+          <li><strong>Temporary Audio Files:</strong> Audio tracks may be temporarily downloaded to the Bot's host machine during playback for stability and are <strong>automatically deleted</strong> once played or skipped.</li>
+          <li><strong>Data We Do NOT Collect:</strong> The Bot does not record voice channel audio, does not log private chat messages, and does not collect sensitive personal information.</li>
+          <li><strong>Data Sharing:</strong> Stored playlist data is never sold, rented, or shared with any third parties.</li>
+          <li><strong>Data Removal:</strong> To request the deletion of any playlist or server-related data, please contact the Bot owner directly.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Discord Music Bot. Phát triển cho mục đích cá nhân.
+  </footer>
+
+  <script>
+    const validPages = ["home", "tos", "privacy"];
+
+    function showPage(pageId, event) {
+      if (event) event.preventDefault();
+      if (!validPages.includes(pageId)) pageId = "home";
+
+      document.querySelectorAll(".page").forEach((el) => {
+        el.classList.toggle("active", el.id === pageId);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
+      });
+
+      if (window.location.hash !== `#${pageId}`) {
+        history.replaceState(null, "", `#${pageId}`);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncFromHash() {
+      const hash = window.location.hash.replace("#", "");
+      showPage(validPages.includes(hash) ? hash : "home");
+    }
+
+    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("DOMContentLoaded", syncFromHash);
+  </script>
+</body>
+</html>
